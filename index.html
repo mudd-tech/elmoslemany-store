@@ -251,16 +251,16 @@ figcaption{margin-top:9px;font-size:13px;color:var(--faint);text-align:center}
 
 /* cover */
 .cover{position:relative;margin:0 -18px 20px;height:min(133vw,512px);overflow:hidden;background:var(--bg)}
-.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 46%;display:block}
 .cover::after{content:"";position:absolute;inset:0;background:var(--scrim);pointer-events:none}
 .cover .hero{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 10px;margin:0}
 .cover .hero .badge-ring{width:186px;height:186px;margin-bottom:-26px}
 .cover .hero .ring.a,.cover .hero .ring.b{display:none}
 .cover .hero .plate{width:136px;height:136px;background:none;box-shadow:none;overflow:visible}
-.cover .hero .plate img{width:136px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.55))}
-.plate .lg-g{display:none}
-html[data-mode="gold"] .plate .lg-s{display:none}
-html[data-mode="gold"] .plate .lg-g{display:block;width:136px}
+.cover .hero .plate img{width:136px;filter:grayscale(1) brightness(1.45) contrast(1.05) drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.plate .lg-s{display:none}
+.plate .lg-g{display:block}
+html[data-mode="gold"] .plate img{filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
 html[data-mode="gold"] .cover .hero .plate{background:none;box-shadow:none}
 .cover .hero .brand-title{margin-top:2px;font-size:22px}
 .cover .hero .brand-desc{font-size:13.5px}
