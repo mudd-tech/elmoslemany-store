@@ -31,6 +31,7 @@
   --ringa:rgba(255,255,255,.13);--ringb:rgba(255,255,255,.07);
   --faint:#78828f;--credit:#5d6673;--arw:#6f7a89;
   --glow:radial-gradient(90% 55% at 50% -8%,rgba(210,222,236,.13),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(160,175,196,.06),transparent 60%);
+  --btnfg:#0a0b0d;
   --toastbg:#e9eef5;--toastfg:#0b0d10;
 }
 html[data-theme="light"]{
@@ -48,6 +49,7 @@ html[data-theme="light"]{
   --ringa:rgba(15,23,42,.16);--ringb:rgba(15,23,42,.09);
   --faint:#5b6672;--credit:#6b7684;--arw:#8b95a3;
   --glow:radial-gradient(90% 55% at 50% -8%,rgba(120,140,170,.20),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(120,140,170,.10),transparent 60%);
+  --btnfg:#f4f6f9;
   --toastbg:#111820;--toastfg:#f4f6f9;
 }
 </style>
@@ -177,7 +179,7 @@ figcaption{margin-top:9px;font-size:13px;color:var(--faint);text-align:center}
 .tapio b{display:block;font-family:"Tajawal",Tahoma,sans-serif;font-size:20px;font-weight:700;margin:6px 0 2px;color:var(--ink);line-height:1.6}
 .tapio p{margin:0 0 14px;font-size:14px;color:var(--muted)}
 .tapio a{
-  display:inline-block;padding:12px 26px;border-radius:99px;background:var(--grad);color:#0a0b0d;
+  display:inline-block;padding:12px 26px;border-radius:99px;background:var(--grad);color:var(--btnfg);
   font-weight:700;font-size:15px;text-decoration:none;font-family:"Tajawal",Tahoma,sans-serif;
   box-shadow:0 12px 28px -14px rgba(0,0,0,.6);
 }
