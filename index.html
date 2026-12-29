@@ -18,7 +18,7 @@
 <style id="palette">
 /* silver (default) */
 :root{
-  --bg:#08090b;--card:#0f1115;--card2:#14171c;--ink:#f1f4f8;--muted:#98a2b3;
+  --bg:#08090b;--card:#12161c;--card2:#1a1f27;--ink:#f1f4f8;--muted:#98a2b3;
   --line:rgba(255,255,255,.085);
   --grad:linear-gradient(135deg,#ffffff 0%,#d7dee8 38%,#a9b3c1 62%,#eef2f7 100%);
   --chipbg:rgba(255,255,255,.035);--chipfg:#dfe5ee;
@@ -35,7 +35,7 @@
   --btnfg:#0a0b0d;
   --toastbg:#e9eef5;--toastfg:#0b0d10;
   --scrim:linear-gradient(to top,#08090b 0%,#08090b 9%,rgba(8,9,11,.92) 30%,rgba(8,9,11,.55) 58%,rgba(8,9,11,.16) 84%,rgba(8,9,11,.10) 100%);
-  --glowa:rgba(196,214,238,.26);--glowb:rgba(196,214,238,.44);--glowline:rgba(255,255,255,.18);
+  --glowa:rgba(198,216,240,.34);--glowb:rgba(198,216,240,.55);--glowline:rgba(255,255,255,.22);
 }
 html[data-theme="light"]{
   --bg:#eef1f5;--card:#ffffff;--card2:#f7f9fc;--ink:#0d1117;--muted:#5b6672;
@@ -55,7 +55,7 @@ html[data-theme="light"]{
   --btnfg:#f4f6f9;
   --toastbg:#111820;--toastfg:#f4f6f9;
   --scrim:linear-gradient(to top,#eef1f5 0%,#eef1f5 9%,rgba(238,241,245,.93) 30%,rgba(238,241,245,.58) 58%,rgba(16,22,30,.16) 84%,rgba(16,22,30,.10) 100%);
-  --glowa:rgba(88,108,138,.18);--glowb:rgba(88,108,138,.32);--glowline:rgba(15,23,42,.14);
+  --glowa:rgba(70,92,124,.26);--glowb:rgba(70,92,124,.42);--glowline:rgba(15,23,42,.18);
 }
 /* gold */
 html[data-mode="gold"]{
@@ -174,7 +174,7 @@ h2::after{background:linear-gradient(90deg,transparent,var(--line))}
   display:flex;align-items:center;gap:12px;padding:15px 14px;border-radius:20px;
   background:linear-gradient(160deg,var(--card2),var(--card));
   border:1px solid var(--line);color:var(--ink);text-decoration:none;
-  box-shadow:0 14px 30px -22px rgba(0,0,0,.9),0 0 0 1px var(--glowline) inset,0 0 26px -12px var(--glowa);
+  box-shadow:0 16px 34px -24px rgba(0,0,0,.95),0 0 0 1px var(--glowline) inset,0 0 30px -9px var(--glowa);
   transition:transform .16s ease,border-color .18s ease,box-shadow .22s ease;
 }
 .tile::after{
@@ -185,7 +185,7 @@ a.tile:active{transform:scale(.985);box-shadow:0 8px 20px -20px rgba(0,0,0,.9),0
 .tile .ic{
   width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;
   background:var(--icbg);border:1px solid var(--icbrd);color:var(--icfg);
-  box-shadow:0 0 18px -7px var(--glowa),0 1px 0 rgba(255,255,255,.14) inset;
+  box-shadow:0 0 20px -5px var(--glowa),0 1px 0 rgba(255,255,255,.16) inset;
 }
 .tile .ic svg{width:21px;height:21px}
 .tile .k{display:block;font-weight:500;font-size:13px;color:var(--muted);line-height:1.4}
