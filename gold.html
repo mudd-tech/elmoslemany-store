@@ -30,6 +30,7 @@
   --ringa:rgba(217,180,74,.38);--ringb:rgba(217,180,74,.15);
   --faint:#9a917b;--credit:#7d7460;--arw:#b08428;
   --glow:radial-gradient(90% 55% at 50% -8%,rgba(217,180,74,.16),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(154,114,32,.10),transparent 60%);
+  --btnfg:#1a1408;
   --toastbg:#d9b44a;--toastfg:#1a1408;
 }
 html[data-theme="light"]{
@@ -46,6 +47,7 @@ html[data-theme="light"]{
   --ringa:rgba(154,114,32,.32);--ringb:rgba(154,114,32,.15);
   --faint:#7a6f52;--credit:#8a7d5e;--arw:#9a7220;
   --glow:radial-gradient(90% 55% at 50% -8%,rgba(217,180,74,.22),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(217,180,74,.12),transparent 60%);
+  --btnfg:#fff8e6;
   --toastbg:#9a7220;--toastfg:#fff8e6;
 }
 </style>
@@ -175,7 +177,7 @@ figcaption{margin-top:9px;font-size:13px;color:var(--faint);text-align:center}
 .tapio b{display:block;font-family:"Tajawal",Tahoma,sans-serif;font-size:20px;font-weight:700;margin:6px 0 2px;color:var(--ink);line-height:1.6}
 .tapio p{margin:0 0 14px;font-size:14px;color:var(--muted)}
 .tapio a{
-  display:inline-block;padding:12px 26px;border-radius:99px;background:var(--grad);color:#0a0b0d;
+  display:inline-block;padding:12px 26px;border-radius:99px;background:var(--grad);color:var(--btnfg);
   font-weight:700;font-size:15px;text-decoration:none;font-family:"Tajawal",Tahoma,sans-serif;
   box-shadow:0 12px 28px -14px rgba(0,0,0,.6);
 }
