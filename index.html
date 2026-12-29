@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#08090b" id="metaTheme">
 <title>المسلماني ستور | إدكو</title>
 <meta name="description" content="المسلماني ستور — موبايلات وإكسسوارات في إدكو، شارع سعد زغلول أمام مسجد العراقيات.">
 <meta property="og:title" content="المسلماني ستور | إدكو">
@@ -15,17 +15,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
+<style id="palette">
 :root{
-  --bg:#08090b;
-  --card:#0f1115;
-  --card2:#14171c;
-  --ink:#f1f4f8;
-  --muted:#98a2b3;
+  --bg:#08090b;--card:#0f1115;--card2:#14171c;--ink:#f1f4f8;--muted:#98a2b3;
   --line:rgba(255,255,255,.085);
-  --silver:#e9eef5;
   --grad:linear-gradient(135deg,#ffffff 0%,#d7dee8 38%,#a9b3c1 62%,#eef2f7 100%);
+  --chipbg:rgba(255,255,255,.035);--chipfg:#dfe5ee;
+  --icbg:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  --icbrd:rgba(255,255,255,.09);--icfg:#dbe2ec;
+  --vfg:#e9eef5;
+  --cardgrad:linear-gradient(135deg,#ffffff 0%,#dfe6ef 30%,#b9c4d2 58%,#f2f5f9 82%,#aab6c6 100%);
+  --cardfg:#0b0d10;--deep:#0b0d10;--payfg:#e9eef5;
+  --promo:radial-gradient(120% 130% at 50% 0,rgba(214,226,240,.11),transparent 62%);
+  --plateshadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px -18px rgba(0,0,0,.9),0 0 46px rgba(200,215,235,.10);
+  --ringa:rgba(255,255,255,.13);--ringb:rgba(255,255,255,.07);
+  --faint:#78828f;--credit:#5d6673;--arw:#6f7a89;
+  --glow:radial-gradient(90% 55% at 50% -8%,rgba(210,222,236,.13),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(160,175,196,.06),transparent 60%);
+  --toastbg:#e9eef5;--toastfg:#0b0d10;
 }
+html[data-theme="light"]{
+  --bg:#eef1f5;--card:#ffffff;--card2:#f7f9fc;--ink:#0d1117;--muted:#5b6672;
+  --line:rgba(15,23,42,.13);
+  --grad:linear-gradient(135deg,#2b3542 0%,#46525f 38%,#1e2630 62%,#3a4451 100%);
+  --chipbg:rgba(15,23,42,.045);--chipfg:#28313c;
+  --icbg:linear-gradient(150deg,rgba(15,23,42,.075),rgba(15,23,42,.02));
+  --icbrd:rgba(15,23,42,.10);--icfg:#2b3542;
+  --vfg:#111820;
+  --cardgrad:linear-gradient(135deg,#ffffff 0%,#e7ecf3 30%,#c9d2dd 58%,#f6f8fb 82%,#b8c2cf 100%);
+  --cardfg:#0b0d10;--deep:#111820;--payfg:#f4f6f9;
+  --promo:radial-gradient(120% 130% at 50% 0,rgba(120,140,170,.18),transparent 62%);
+  --plateshadow:0 0 0 1px rgba(15,23,42,.10),0 20px 44px -20px rgba(15,23,42,.45);
+  --ringa:rgba(15,23,42,.16);--ringb:rgba(15,23,42,.09);
+  --faint:#5b6672;--credit:#6b7684;--arw:#8b95a3;
+  --glow:radial-gradient(90% 55% at 50% -8%,rgba(120,140,170,.20),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(120,140,170,.10),transparent 60%);
+  --toastbg:#111820;--toastfg:#f4f6f9;
+}
+</style>
+<style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -35,128 +61,130 @@ body{
   -webkit-font-smoothing:antialiased;
   -webkit-tap-highlight-color:transparent;
   display:flex;justify-content:center;
+  transition:background .25s ease,color .25s ease;
 }
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(90% 55% at 50% -8%,rgba(210,222,236,.13),transparent 62%),
-    radial-gradient(70% 40% at 50% 108%,rgba(160,175,196,.06),transparent 60%);
-}
-.wrap{position:relative;z-index:1;width:100%;max-width:430px;padding:0 18px calc(34px + env(safe-area-inset-bottom,0px));}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--glow)}
+.wrap{position:relative;z-index:1;width:100%;max-width:430px;padding:0 18px calc(34px + env(safe-area-inset-bottom,0px))}
 
-/* ---------- hero ---------- */
-.hero{padding:38px 0 4px;text-align:center}
+/* theme toggle */
+.themebtn{
+  position:absolute;top:16px;left:0;width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;cursor:pointer;padding:0;
+  border:1px solid var(--line);background:var(--chipbg);color:var(--ink);
+  transition:transform .15s ease,background .2s ease;
+}
+.themebtn:active{transform:scale(.94)}
+.themebtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.themebtn .sun{display:none}
+html[data-theme="light"] .themebtn .sun{display:block}
+html[data-theme="light"] .themebtn .moon{display:none}
+
+/* hero */
+.hero{padding:44px 0 4px;text-align:center}
 .badge-ring{position:relative;width:240px;height:240px;margin:0 auto;display:grid;place-items:center}
 .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
-.ring.a{width:204px;height:204px;border:1px solid rgba(255,255,255,.13)}
-.ring.b{width:240px;height:240px;border:1px dashed rgba(255,255,255,.07)}
+.ring.a{width:204px;height:204px;border:1px solid var(--ringa)}
+.ring.b{width:240px;height:240px;border:1px dashed var(--ringb)}
 .plate{
   width:168px;height:168px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;
-  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px -18px rgba(0,0,0,.9),0 0 46px rgba(200,215,235,.10);
+  box-shadow:var(--plateshadow);
 }
 .plate img{width:136px;height:auto;display:block}
 .brand-title{
   font-family:"Reem Kufi",Tahoma,serif;font-weight:700;font-size:26px;line-height:1.4;
-  margin:12px 0 4px;letter-spacing:0;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  margin:12px 0 4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.brand-desc{margin:0;font-size:15px;color:var(--muted);letter-spacing:0;line-height:1.7}
+.brand-desc{margin:0;font-size:15px;color:var(--muted);line-height:1.7}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
 .chip{
-  font-size:13px;font-weight:500;color:#dfe5ee;font-family:"Reem Kufi",Tahoma,serif;
-  border:1px solid var(--line);background:rgba(255,255,255,.035);
-  padding:7px 14px;border-radius:99px;
+  font-size:13px;font-weight:500;color:var(--chipfg);font-family:"Reem Kufi",Tahoma,serif;
+  border:1px solid var(--line);background:var(--chipbg);padding:7px 14px;border-radius:99px;
 }
 
-/* ---------- headings ---------- */
+/* headings */
 h2{
   display:flex;align-items:center;gap:14px;
-  font-family:"Reem Kufi",Tahoma,serif;font-weight:600;font-size:22px;
-  margin:32px 0 14px;
+  font-family:"Reem Kufi",Tahoma,serif;font-weight:600;font-size:22px;margin:32px 0 14px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
 }
 h2::before,h2::after{content:"";height:1px;flex:1}
 h2::before{background:linear-gradient(270deg,transparent,var(--line))}
 h2::after{background:linear-gradient(90deg,transparent,var(--line))}
 
-/* ---------- tiles ---------- */
+/* tiles */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{
-  display:flex;align-items:center;gap:12px;
-  padding:15px 14px;border-radius:20px;
+  display:flex;align-items:center;gap:12px;padding:15px 14px;border-radius:20px;
   background:linear-gradient(160deg,var(--card2),var(--card));
-  border:1px solid var(--line);
-  color:var(--ink);text-decoration:none;
+  border:1px solid var(--line);color:var(--ink);text-decoration:none;
   transition:transform .15s ease,border-color .15s ease;
 }
-a.tile:active{transform:scale(.985);border-color:rgba(255,255,255,.2)}
+a.tile:active{transform:scale(.985)}
 .tile .ic{
   width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
-  border:1px solid rgba(255,255,255,.09);color:#dbe2ec;
+  background:var(--icbg);border:1px solid var(--icbrd);color:var(--icfg);
 }
 .tile .ic svg{width:21px;height:21px}
 .tile .k{display:block;font-weight:500;font-size:13px;color:var(--muted);line-height:1.4}
 .tile .v{
   display:block;direction:ltr;text-align:right;
-  font-family:"Reem Kufi",Tahoma,serif;font-weight:600;font-size:19px;line-height:1.3;color:#e9eef5;
+  font-family:"Reem Kufi",Tahoma,serif;font-weight:600;font-size:19px;line-height:1.3;color:var(--vfg);
   font-variant-numeric:tabular-nums;
 }
 .tile .v.t{direction:rtl;font-family:"Tajawal",Tahoma,sans-serif;font-weight:700;font-size:14px;line-height:1.45}
 .tile .tx{flex:1;min-width:0}
 .tile.wide{grid-column:1/-1}
-.tile .ar{margin-inline-start:auto;color:#6f7a89;flex:none;width:16px;height:16px}
+.tile .ar{margin-inline-start:auto;color:var(--arw);flex:none;width:16px;height:16px}
 
-/* ---------- payment ---------- */
+/* payment */
 .card{
-  position:relative;border-radius:22px;padding:18px;color:#0b0d10;overflow:hidden;margin-bottom:10px;
-  background:linear-gradient(135deg,#ffffff 0%,#dfe6ef 30%,#b9c4d2 58%,#f2f5f9 82%,#aab6c6 100%);
-  box-shadow:0 18px 40px -18px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.6) inset;
+  position:relative;border-radius:22px;padding:18px;color:var(--cardfg);overflow:hidden;margin-bottom:10px;
+  background:var(--cardgrad);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.55) inset;
 }
 .card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.10) 0 2px,transparent 2px 9px);pointer-events:none}
 .card>*{position:relative}
 .ct{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ct .t{font-family:"Reem Kufi",Tahoma,serif;font-weight:700;font-size:20px}
+.ct .t{font-family:"Reem Kufi",Tahoma,serif;font-weight:700;font-size:20px;color:var(--cardfg)}
 .who{margin:12px 0 0;font-size:15px;text-align:center;font-weight:700;opacity:.8}
-.pay{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px;border-radius:14px;background:#0b0d10;color:#e9eef5;text-decoration:none;font-weight:700;font-size:16px;font-family:"Reem Kufi",Tahoma,serif}
+.pay{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px;border-radius:14px;background:var(--deep);color:var(--payfg);text-decoration:none;font-weight:700;font-size:16px;font-family:"Reem Kufi",Tahoma,serif}
 .pay svg{width:17px;height:17px}
 .wrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(11,13,16,.12)}
 .wrow.first{border-top:0;padding-top:4px}
-.wrow .num{direction:ltr;font-family:"Reem Kufi",Tahoma,serif;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.wrow .num{direction:ltr;font-family:"Reem Kufi",Tahoma,serif;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--cardfg)}
 .wrow small{display:block;font-size:11.5px;font-weight:500;opacity:.72;margin-top:2px}
 .cp{flex:none;width:38px;height:38px;display:grid;place-items:center;border:1.5px solid rgba(11,13,16,.5);background:rgba(255,255,255,.4);border-radius:10px;color:#0b0d10;cursor:pointer;padding:0}
 .cp:active{background:#0b0d10;color:#eef2f7}
 .cp svg{width:16px;height:16px}
 
-/* ---------- photo ---------- */
+/* photo */
 figure{margin:0}
 figure img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line)}
-figcaption{margin-top:9px;font-size:13px;color:#78828f;text-align:center}
+figcaption{margin-top:9px;font-size:13px;color:var(--faint);text-align:center}
 
-/* ---------- social ---------- */
+/* social */
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .soc{flex-direction:column;text-align:center;gap:8px;padding:15px 6px}
 .soc .ic{width:48px;height:48px;border-radius:50%}
 .soc .k{font-size:14px;font-weight:500;color:var(--ink)}
 
-/* ---------- footer ---------- */
+/* footer */
 .tapio{
   margin-top:32px;padding:20px 18px;border-radius:20px;text-align:center;
-  border:1px solid var(--line);
-  background:radial-gradient(120% 130% at 50% 0,rgba(214,226,240,.11),transparent 62%);
+  border:1px solid var(--line);background:var(--promo);
 }
-.tapio .k{font-family:"Reem Kufi",Tahoma,serif;font-size:12px;letter-spacing:2px;color:#8b95a3;font-weight:600}
-.tapio b{display:block;font-family:"Tajawal",Tahoma,sans-serif;font-size:20px;font-weight:700;margin:6px 0 2px;color:#eef2f7;line-height:1.6}
+.tapio .k{font-family:"Reem Kufi",Tahoma,serif;font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:600}
+.tapio b{display:block;font-family:"Tajawal",Tahoma,sans-serif;font-size:20px;font-weight:700;margin:6px 0 2px;color:var(--ink);line-height:1.6}
 .tapio p{margin:0 0 14px;font-size:14px;color:var(--muted)}
 .tapio a{
-  display:inline-block;padding:12px 26px;border-radius:99px;
-  background:var(--grad);color:#0a0b0d;font-weight:700;font-size:15px;text-decoration:none;font-family:"Tajawal",Tahoma,sans-serif;
-  box-shadow:0 12px 28px -12px rgba(220,232,245,.55);
+  display:inline-block;padding:12px 26px;border-radius:99px;background:var(--grad);color:#0a0b0d;
+  font-weight:700;font-size:15px;text-decoration:none;font-family:"Tajawal",Tahoma,sans-serif;
+  box-shadow:0 12px 28px -14px rgba(0,0,0,.6);
 }
-.credit{margin:22px 0 0;text-align:center;font-size:12px;color:#5d6673;letter-spacing:.4px}
+.credit{margin:22px 0 0;text-align:center;font-size:12px;color:var(--credit);letter-spacing:.4px}
 
-a:focus-visible{outline:2px solid #cfd8e4;outline-offset:3px;border-radius:12px}
-.toast{position:fixed;z-index:6;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,18px);background:#e9eef5;color:#0b0d10;padding:9px 18px;border-radius:99px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.22s}
+a:focus-visible,button:focus-visible{outline:2px solid var(--vfg);outline-offset:3px;border-radius:12px}
+.toast{position:fixed;z-index:6;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,18px);background:var(--toastbg);color:var(--toastfg);padding:9px 18px;border-radius:99px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.22s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:no-preference){
   .hero,.grid,figure,.card{animation:rise .6s ease-out both}
@@ -167,6 +195,11 @@ a:focus-visible{outline:2px solid #cfd8e4;outline-offset:3px;border-radius:12px}
 </head>
 <body>
 <main class="wrap">
+
+  <button class="themebtn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.9 5.9L4.4 4.4M19.6 19.6l-1.5-1.5M18.1 5.9l1.5-1.5M4.4 19.6l1.5-1.5"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>
+  </button>
 
   <header class="hero">
     <div class="badge-ring">
@@ -213,6 +246,17 @@ a:focus-visible{outline:2px solid #cfd8e4;outline-offset:3px;border-radius:12px}
       <span class="tx">
         <span class="k">الموقع</span>
         <span class="v t">شارع سعد زغلول، أمام مسجد العراقيات، إدكو</span>
+      </span>
+      <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+
+    <a class="tile wide" href="contact.vcf" download="المسلماني-ستور.vcf">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6v11"/><path d="M7.6 10.4L12 14.8l4.4-4.4"/><path d="M4.6 17.2v1.8a1.4 1.4 0 0 0 1.4 1.4h12a1.4 1.4 0 0 0 1.4-1.4v-1.8"/></svg>
+      </span>
+      <span class="tx">
+        <span class="k">جهة الاتصال</span>
+        <span class="v t">احفظ بيانات المحل على موبايلك</span>
       </span>
       <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
     </a>
@@ -291,6 +335,23 @@ a:focus-visible{outline:2px solid #cfd8e4;outline-offset:3px;border-radius:12px}
 <div class="toast" id="t" role="status">تم النسخ ✓</div>
 <script>
 (function(){
+/* theme */
+var root=document.documentElement;
+var btn=document.getElementById('themeBtn');
+var meta=document.getElementById('metaTheme');
+function apply(mode){
+  root.setAttribute('data-theme',mode);
+  btn.setAttribute('aria-pressed',mode==='light'?'true':'false');
+  if(meta){meta.setAttribute('content',mode==='light'?'#eef1f5':'#08090b');}
+}
+try{var saved=localStorage.getItem('ms-theme');if(saved==='light'||saved==='dark'){apply(saved);}}catch(e){}
+btn.addEventListener('click',function(){
+  var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+  apply(next);
+  try{localStorage.setItem('ms-theme',next);}catch(e){}
+});
+
+/* copy wallet numbers */
 var t=document.getElementById('t'),tm;
 function ok(){t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},1600)}
 function fb(v){var a=document.createElement('textarea');a.value=v;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
