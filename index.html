@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-mode="silver">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style id="palette">
+/* silver (default) */
 :root{
   --bg:#08090b;--card:#0f1115;--card2:#14171c;--ink:#f1f4f8;--muted:#98a2b3;
   --line:rgba(255,255,255,.085);
@@ -54,6 +55,43 @@ html[data-theme="light"]{
   --toastbg:#111820;--toastfg:#f4f6f9;
   --scrim:linear-gradient(to top,#eef1f5 0%,#eef1f5 9%,rgba(238,241,245,.93) 30%,rgba(238,241,245,.58) 58%,rgba(16,22,30,.16) 84%,rgba(16,22,30,.10) 100%);
 }
+/* gold */
+html[data-mode="gold"]{
+  --bg:#050505;--card:#120e06;--card2:#1a1408;--ink:#f1e8d2;--muted:#9a917b;
+  --line:rgba(217,180,74,.28);
+  --grad:linear-gradient(135deg,#9a7220 0%,#f4dc92 28%,#d9b44a 55%,#fff1b8 78%,#b08428 100%);
+  --chipbg:rgba(217,180,74,.08);--chipfg:#f1e8d2;
+  --icbg:linear-gradient(135deg,#f4dc92,#d9b44a);--icbrd:rgba(217,180,74,.45);--icfg:#1a1408;
+  --vfg:#f4dc92;
+  --cardgrad:linear-gradient(135deg,#9a7220 0%,#f4dc92 22%,#d9b44a 48%,#fff1b8 70%,#b08428 100%);
+  --cardfg:#1a1408;--deep:#1a1408;--payfg:#f4dc92;
+  --promo:radial-gradient(120% 130% at 50% 0,rgba(217,180,74,.18),transparent 62%);
+  --plateshadow:0 0 0 1px rgba(217,180,74,.38),0 24px 60px -18px rgba(0,0,0,.9),0 0 46px rgba(217,180,74,.14);
+  --ringa:rgba(217,180,74,.38);--ringb:rgba(217,180,74,.15);
+  --faint:#9a917b;--credit:#7d7460;--arw:#b08428;
+  --glow:radial-gradient(90% 55% at 50% -8%,rgba(217,180,74,.16),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(154,114,32,.10),transparent 60%);
+  --btnfg:#1a1408;
+  --toastbg:#d9b44a;--toastfg:#1a1408;
+  --scrim:linear-gradient(to top,#050505 0%,#050505 9%,rgba(5,5,5,.92) 30%,rgba(5,5,5,.55) 58%,rgba(5,5,5,.16) 84%,rgba(5,5,5,.10) 100%);
+}
+html[data-mode="gold"][data-theme="light"]{
+  --bg:#fbf6e9;--card:#fffdf6;--card2:#fdf8ec;--ink:#1a1408;--muted:#7a6f52;
+  --line:rgba(154,114,32,.26);
+  --grad:linear-gradient(135deg,#7d5a1c 0%,#a87c22 30%,#6b4f14 58%,#c9a244 82%,#8a6520 100%);
+  --chipbg:rgba(154,114,32,.09);--chipfg:#4a3a12;
+  --icbg:linear-gradient(135deg,#e8c877,#c9a244);--icbrd:rgba(154,114,32,.30);--icfg:#1a1408;
+  --vfg:#6b4f14;
+  --cardgrad:linear-gradient(135deg,#c9a244 0%,#f4dc92 24%,#d9b44a 52%,#fff1b8 74%,#b08428 100%);
+  --cardfg:#1a1408;--deep:#1a1408;--payfg:#f4dc92;
+  --promo:radial-gradient(120% 130% at 50% 0,rgba(217,180,74,.24),transparent 62%);
+  --plateshadow:0 0 0 1px rgba(154,114,32,.24),0 20px 44px -20px rgba(90,66,12,.35);
+  --ringa:rgba(154,114,32,.32);--ringb:rgba(154,114,32,.15);
+  --faint:#7a6f52;--credit:#8a7d5e;--arw:#9a7220;
+  --glow:radial-gradient(90% 55% at 50% -8%,rgba(217,180,74,.22),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(217,180,74,.12),transparent 60%);
+  --btnfg:#fff8e6;
+  --toastbg:#9a7220;--toastfg:#fff8e6;
+  --scrim:linear-gradient(to top,#fbf6e9 0%,#fbf6e9 9%,rgba(251,246,233,.93) 30%,rgba(251,246,233,.58) 58%,rgba(20,16,6,.16) 84%,rgba(20,16,6,.10) 100%);
+}
 </style>
 <style>
 *{box-sizing:border-box}
@@ -70,19 +108,27 @@ body{
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--glow)}
 .wrap{position:relative;z-index:1;width:100%;max-width:430px;padding:0 18px calc(34px + env(safe-area-inset-bottom,0px))}
 
-/* theme toggle */
-.themebtn{
-  position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:18px;z-index:6;width:42px;height:42px;border-radius:14px;
-  display:grid;place-items:center;cursor:pointer;padding:0;
-  border:1px solid rgba(255,255,255,.32);background:rgba(8,10,14,.48);color:#fff;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  transition:transform .15s ease,background .2s ease;
+/* top controls */
+.topbar{
+  position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.themebtn:active{transform:scale(.94)}
-.themebtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.themebtn .sun{display:none}
-html[data-theme="light"] .themebtn .sun{display:block}
-html[data-theme="light"] .themebtn .moon{display:none}
+.seg{
+  display:flex;gap:3px;padding:3px;border-radius:15px;
+  border:1px solid rgba(255,255,255,.30);background:rgba(8,10,14,.50);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 8px 22px -14px rgba(0,0,0,.8);
+}
+.segbtn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;
+  color:rgba(255,255,255,.72);font-family:"Reem Kufi",Tahoma,serif;font-weight:600;font-size:12px;
+  padding:7px 11px;border-radius:12px;cursor:pointer;line-height:1;display:grid;place-items:center;
+  transition:background .18s ease,color .18s ease;
+}
+.segbtn:active{transform:scale(.96)}
+.segbtn.on{background:var(--vfg);color:var(--bg)}
+.segbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.seg.icons .segbtn{padding:7px 10px}
 
 /* hero */
 .hero{padding:44px 0 4px;text-align:center}
@@ -190,14 +236,18 @@ figcaption{margin-top:9px;font-size:13px;color:var(--faint);text-align:center}
 
 /* cover */
 .cover{position:relative;margin:0 -18px 20px;height:min(118vw,460px);overflow:hidden;background:var(--bg)}
-.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 46%;display:block}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block}
 .cover::after{content:"";position:absolute;inset:0;background:var(--scrim);pointer-events:none}
 .cover .hero{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 18px;margin:0}
-.cover .hero .badge-ring{width:158px;height:158px;margin-bottom:-22px}
-.cover .hero .ring.a{width:130px;height:130px}
-.cover .hero .ring.b{width:158px;height:158px}
-.cover .hero .plate{width:112px;height:112px}
-.cover .hero .plate img{width:92px}
+.cover .hero .badge-ring{width:172px;height:172px;margin-bottom:-26px}
+.cover .hero .ring.a{width:142px;height:142px}
+.cover .hero .ring.b{width:172px;height:172px}
+.cover .hero .plate{width:124px;height:124px}
+.cover .hero .plate img{width:102px}
+.plate .lg-g{display:none}
+html[data-mode="gold"] .plate .lg-s{display:none}
+html[data-mode="gold"] .plate .lg-g{display:block;width:106px}
+html[data-mode="gold"] .cover .hero .plate{background:#070606;box-shadow:0 0 0 1.5px rgba(217,180,74,.60),0 22px 46px -16px rgba(0,0,0,.95),0 0 42px rgba(217,180,74,.22)}
 .cover .hero .brand-title{margin-top:2px;font-size:22px}
 .cover .hero .brand-desc{font-size:13.5px}
 .cover .hero .chips{margin-top:10px;gap:7px}
@@ -223,7 +273,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--vfg);outline-offset
     <div class="badge-ring">
       <span class="ring a"></span>
       <span class="ring b"></span>
-      <div class="plate"><img src="logo-v2.png" alt="شعار المسلماني ستور" width="136" height="132"></div>
+      <div class="plate"><img class="lg lg-s" src="logo-v2.png" alt="شعار المسلماني ستور" width="136" height="132"><img class="lg lg-g" src="logo-gold.png" alt="شعار المسلماني ستور" width="136" height="132"></div>
     </div>
     <h1 class="brand-title">المسلماني ستور</h1>
     <p class="brand-desc">أفضل سعر عند المسلماني بفضل الله</p>
@@ -234,11 +284,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--vfg);outline-offset
   </header>
   </section>
 
-  <button class="themebtn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false">
-    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.9 5.9L4.4 4.4M19.6 19.6l-1.5-1.5M18.1 5.9l1.5-1.5M4.4 19.6l1.5-1.5"/></svg>
-    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>
-
-  </button>
+  <div class="topbar">
+    <div class="seg" role="group" aria-label="اختيار المود">
+      <button class="segbtn" id="btnSilver" type="button">Silver</button>
+      <button class="segbtn" id="btnGold" type="button">Gold</button>
+    </div>
+    <div class="seg icons" role="group" aria-label="الوضع الليلي والنهاري">
+      <button class="segbtn" id="btnDark" type="button" aria-label="ليلي" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
+      <button class="segbtn" id="btnLight" type="button" aria-label="نهاري" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.9 5.9L4.4 4.4M19.6 19.6l-1.5-1.5M18.1 5.9l1.5-1.5M4.4 19.6l1.5-1.5"/></svg></button>
+    </div>
+  </div>
 
   <h2>الدفع</h2>
   <section class="card" aria-label="انستاباي">
@@ -358,21 +413,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--vfg);outline-offset
 <div class="toast" id="t" role="status">تم النسخ ✓</div>
 <script>
 (function(){
-/* theme */
-var root=document.documentElement;
-var btn=document.getElementById('themeBtn');
-var meta=document.getElementById('metaTheme');
-function apply(mode){
-  root.setAttribute('data-theme',mode);
-  btn.setAttribute('aria-pressed',mode==='light'?'true':'false');
-  if(meta){meta.setAttribute('content',mode==='light'?'#eef1f5':'#08090b');}
+/* theme + mode */
+var root=document.documentElement, meta=document.getElementById('metaTheme');
+var bS=document.getElementById('btnSilver'), bG=document.getElementById('btnGold'),
+    bD=document.getElementById('btnDark'), bL=document.getElementById('btnLight');
+function paint(){
+  var m=root.getAttribute('data-mode')||'silver', t=root.getAttribute('data-theme')||'dark';
+  bS.classList.toggle('on',m==='silver'); bG.classList.toggle('on',m==='gold');
+  bD.classList.toggle('on',t==='dark'); bL.classList.toggle('on',t==='light');
+  bD.setAttribute('aria-pressed',t==='dark'?'true':'false');
+  bL.setAttribute('aria-pressed',t==='light'?'true':'false');
+  if(meta){meta.setAttribute('content', m==='gold' ? (t==='light'?'#fbf6e9':'#050505') : (t==='light'?'#eef1f5':'#08090b'));}
 }
-try{var saved=localStorage.getItem('ms-theme');if(saved==='light'||saved==='dark'){apply(saved);}}catch(e){}
-btn.addEventListener('click',function(){
-  var next=root.getAttribute('data-theme')==='light'?'dark':'light';
-  apply(next);
-  try{localStorage.setItem('ms-theme',next);}catch(e){}
-});
+function setMode(m){root.setAttribute('data-mode',m);try{localStorage.setItem('ms-mode',m);}catch(e){} paint();}
+function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('ms-theme',t);}catch(e){} paint();}
+bS.onclick=function(){setMode('silver');};
+bG.onclick=function(){setMode('gold');};
+bD.onclick=function(){setTheme('dark');};
+bL.onclick=function(){setTheme('light');};
+var qm=/[?&]mode=(gold|silver)/.exec(location.search);
+try{
+  if(qm){setMode(qm[1]);}
+  else{var sm=localStorage.getItem('ms-mode'); if(sm==='gold'||sm==='silver'){root.setAttribute('data-mode',sm);}}
+  var st=localStorage.getItem('ms-theme'); if(st==='light'||st==='dark'){root.setAttribute('data-theme',st);}
+}catch(e){ if(qm){root.setAttribute('data-mode',qm[1]);} }
+paint();
 
 /* copy wallet numbers */
 var t=document.getElementById('t'),tm;
