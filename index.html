@@ -33,7 +33,7 @@
   --glow:radial-gradient(90% 55% at 50% -8%,rgba(210,222,236,.13),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(160,175,196,.06),transparent 60%);
   --btnfg:#0a0b0d;
   --toastbg:#e9eef5;--toastfg:#0b0d10;
-  --scrim:linear-gradient(to top,#08090b 0%,#08090b 9%,rgba(8,9,11,.92) 30%,rgba(8,9,11,.55) 58%,rgba(8,9,11,.16) 84%,rgba(8,9,11,.32) 100%);
+  --scrim:linear-gradient(to top,#08090b 0%,#08090b 9%,rgba(8,9,11,.92) 30%,rgba(8,9,11,.55) 58%,rgba(8,9,11,.16) 84%,rgba(8,9,11,.10) 100%);
 }
 html[data-theme="light"]{
   --bg:#eef1f5;--card:#ffffff;--card2:#f7f9fc;--ink:#0d1117;--muted:#5b6672;
@@ -52,7 +52,7 @@ html[data-theme="light"]{
   --glow:radial-gradient(90% 55% at 50% -8%,rgba(120,140,170,.20),transparent 62%),radial-gradient(70% 40% at 50% 108%,rgba(120,140,170,.10),transparent 60%);
   --btnfg:#f4f6f9;
   --toastbg:#111820;--toastfg:#f4f6f9;
-  --scrim:linear-gradient(to top,#eef1f5 0%,#eef1f5 9%,rgba(238,241,245,.93) 30%,rgba(238,241,245,.58) 58%,rgba(16,22,30,.16) 84%,rgba(16,22,30,.24) 100%);
+  --scrim:linear-gradient(to top,#eef1f5 0%,#eef1f5 9%,rgba(238,241,245,.93) 30%,rgba(238,241,245,.58) 58%,rgba(16,22,30,.16) 84%,rgba(16,22,30,.10) 100%);
 }
 </style>
 <style>
@@ -168,7 +168,7 @@ figure img{width:100%;height:auto;display:block;border-radius:20px;border:1px so
 figcaption{margin-top:9px;font-size:13px;color:var(--faint);text-align:center}
 
 /* social */
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .soc{flex-direction:column;text-align:center;gap:8px;padding:15px 6px}
 .soc .ic{width:48px;height:48px;border-radius:50%}
 .soc .k{font-size:14px;font-weight:500;color:var(--ink)}
@@ -189,16 +189,19 @@ figcaption{margin-top:9px;font-size:13px;color:var(--faint);text-align:center}
 .credit{margin:22px 0 0;text-align:center;font-size:12px;color:var(--credit);letter-spacing:.4px}
 
 /* cover */
-.cover{position:relative;margin:0 -18px 20px;height:min(138vw,572px);overflow:hidden;background:var(--bg)}
+.cover{position:relative;margin:0 -18px 20px;height:min(118vw,460px);overflow:hidden;background:var(--bg)}
 .cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block}
 .cover::after{content:"";position:absolute;inset:0;background:var(--scrim);pointer-events:none}
 .cover .hero{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 22px;margin:0}
-.cover .hero .badge-ring{width:176px;height:176px;margin-bottom:2px}
-.cover .hero .ring.a{width:148px;height:148px}
-.cover .hero .ring.b{width:176px;height:176px}
-.cover .hero .plate{width:126px;height:126px}
-.cover .hero .plate img{width:102px}
-.cover .hero .brand-title{margin-top:10px;font-size:25px}
+.cover .hero .badge-ring{width:126px;height:126px;margin-bottom:4px}
+.cover .hero .ring.a{width:100px;height:100px}
+.cover .hero .ring.b{width:126px;height:126px}
+.cover .hero .plate{width:84px;height:84px}
+.cover .hero .plate img{width:68px}
+.cover .hero .brand-title{margin-top:8px;font-size:22px}
+.cover .hero .brand-desc{font-size:13.5px}
+.cover .hero .chips{margin-top:10px;gap:7px}
+.cover .hero .chip{font-size:12px;padding:5px 12px}
 
 a:focus-visible,button:focus-visible{outline:2px solid var(--vfg);outline-offset:3px;border-radius:12px}
 .toast{position:fixed;z-index:6;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,18px);background:var(--toastbg);color:var(--toastfg);padding:9px 18px;border-radius:99px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.22s}
@@ -336,6 +339,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--vfg);outline-offset
       </span>
       <span class="tx"><span class="k">إكسسوارات</span><span class="v t">كل احتياجات الموبايل</span></span>
     </div>
+    <a class="tile soc" href="https://www.google.com/maps" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6-4.3-4.2 6-.9z"/></svg></span>
+      <span class="k">قيّمنا على جوجل</span>
+    </a>
   </div>
 
   <footer class="tapio">
